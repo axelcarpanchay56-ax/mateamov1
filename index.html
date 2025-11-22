@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mateamo</title>
+
+  <!-- Tipografías mejoradas -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #050505;
+      --bg-card: #111111;
+      --bg-header: #ffd700;
+      --gold: #ffd700;
+      --gold-soft: #d4a74a;
+      --text-main: #f5f5f5;
+      --text-muted: #c9c9c9;
+      --border-soft: rgba(212, 167, 74, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+    }
+
+    header {
+      background-color: var(--bg-header);
+      color: #000;
+      text-align: center;
+      padding: 2em 1em;
+    }
+
+    header img {
+      width: 120px;
+      border-radius: 50%;
+      border: 3px solid #000;
+      margin-bottom: 1em;
+    }
+
+    h1 {
+      font-size: 2.2em;
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 0.03em;
+    }
+
+    p.slogan {
+      font-style: italic;
+      margin-top: 0.5em;
+    }
+
+    .section {
+      padding: 2em;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.5em;
+      margin-bottom: 1.5em;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    h2 {
+      color: var(--gold);
+      margin-top: 0;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 0.02em;
+    }
+
+    h3 {
+      color: var(--gold-soft);
+      font-family: 'Playfair Display', serif;
+      margin-top: 1.4em;
+    }
+
+    p {
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.2em;
+      margin-top: 0.4em;
+    }
+
+    ul li::marker {
+      color: var(--gold);
+    }
+
+    li {
+      margin-bottom: 0.2em;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--gold);
+      color: #000;
+      padding: 0.6em 1.4em;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 1em;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background-color: #ffe27a;
+      transform: translateY(-1px);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5em;
+      margin-top: 1em;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      display: block;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      object-fit: cover;
+    }
+
+    .gallery img:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    .gallery p {
+      text-align: center;
+      margin-top: 0.5em;
+      color: var(--text-muted);
+      font-size: 0.92em;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2em 2em;
+      align-items: center;
+      margin-top: 1em;
+    }
+
+    .contact-links a {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.95em;
+    }
+
+    .contact-links img {
+      width: 32px;
+      height: 32px;
+      margin-right: 0.5em;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+    }
+
+    footer {
+      background-color: var(--bg-header);
+      color: #000;
+      text-align: center;
+      padding: 1em;
+      font-size: 0.9em;
+      margin-top: 2em;
+    }
+
+    /* 🎨 Catálogo / Tienda — Estilo minimal premium */
+    .catalogo {
+      margin-top: 2em;
+      padding: 2em 0 0;
+      border-top: 1px solid #222;
+    }
+
+    .titulo-categoria {
+      font-size: 2em;
+      text-align: center;
+      margin-bottom: 0.3em;
+      color: var(--gold-soft);
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 0.03em;
+    }
+
+    .catalogo-descripcion {
+      text-align: center;
+      font-style: italic;
+      margin-bottom: 1.5em;
+      color: var(--text-muted);
+    }
+
+    .subcat {
+      margin: 1.8em 0 0.8em;
+      color: var(--gold-soft);
+      border-left: 4px solid var(--gold-soft);
+      padding-left: 0.6em;
+      font-size: 1.25em;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .catalogo-grid {
+      display: grid;
+      gap: 1.5em;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    }
+
+    .producto-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1.1em;
+      text-align: center;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .producto-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-soft);
+      box-shadow: 0 18px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .producto-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .producto-card h4 {
+      margin: 0.7em 0 0.25em;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1em;
+    }
+
+    .producto-card p {
+      font-size: 0.9em;
+      color: var(--text-muted);
+      min-height: 40px;
+    }
+
+    .btn-consulta {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #000;
+      font-weight: 600;
+      padding: 0.5em 1.3em;
+      border-radius: 999px;
+      text-decoration: none;
+      margin-top: 0.6em;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-consulta:hover {
+      background: #f5d98f;
+      transform: translateY(-1px);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 600px) {
+      header {
+        padding: 1.6em 1em;
+      }
+
+      h1 {
+        font-size: 1.7em;
+      }
+
+      .section {
+        padding: 1.6em 1.1em;
+      }
+
+      .card {
+        padding: 1.2em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="img/logo/logo-mateamo.png" alt="Logo Mateamo" />
+    <h1>Mateamo</h1>
+    <p class="slogan">Detrás de cada mate, una historia</p>
+    <button onclick="toggleLanguage()" class="btn">🌐 Cambiar idioma / Switch language</button>
+  </header>
+
+  <div class="section">
+
+    <!-- Español -->
+    <div class="lang-es">
+      <div class="card">
+        <h2>🌱 Sentido del nombre</h2>
+        <p>“Mateamo” une el ritual del mate con el afecto de compartir. Cada ronda tiene historia y cariño.</p>
+      </div>
+
+      <div class="card">
+        <h2>🗻 Significado del logo</h2>
+        <p>La “M” evoca los cerros y la conexión con la tierra. Representa tradición y paisaje.</p>
+      </div>
+
+      <div class="card">
+        <h2>🛍️ Productos</h2>
+        <ul>
+          <li>Yerbas premium e importadas</li>
+          <li>Mates de calabaza, madera y acero</li>
+          <li>Bombillas y accesorios</li>
+          <li>Termos y materas</li>
+          <li>Dulces regionales y vinos locales</li>
+          <li>Agua caliente para tu mate</li>
+        </ul>
+        <p>También ofrecemos alquiler de set de mate, degustaciones guiadas, regalos personalizados y servicio de mate-bar.</p>
+      </div>
+
+      <div class="card">
+        <h2>🎁 Fidelidad</h2>
+        <p>Si sos cliente concurrente, podés solicitar nuestra <strong>tarjeta de fidelidad</strong> y acceder a descuentos y promociones exclusivas.</p>
+        <a href="https://wa.me/543816474029" class="btn" target="_blank">Solicitar tarjeta por WhatsApp</a>
+      </div>
+
+      <div class="card">
+        <h2>📖 Cómo preparar un buen mate</h2>
+        <ol>
+          <li>Llenar el mate hasta ¾ con yerba</li>
+          <li>Agitar suavemente para airear</li>
+          <li>Formar una “montañita” de yerba</li>
+          <li>Humedecer la parte baja con agua tibia</li>
+          <li>Colocar la bombilla en esa zona</li>
+          <li>Cebar con agua a 70–80 °C</li>
+          <li>No mover la bombilla ni hervir el agua</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>🖼️ Galería de productos</h2>
+        <div class="gallery">
+          <div><img src="img/productos/2.jpeg" alt="Mates tallados"><p>Mates tallados</p></div>
+          <div><img src="img/productos/3.jpeg" alt="Termos y mates premium"><p>Termos y mates premium</p></div>
+          <div><img src="img/productos/4.jpeg" alt="Set completo para compartir"><p>Set completo para compartir</p></div>
+          <div><img src="img/productos/5.jpeg" alt="Mate al aire libre"><p>Mate al aire libre</p></div>
+          <div><img src="img/productos/6.jpeg" alt="Yerba Mathienzo"><p>Yerba Mathienzo</p></div>
+          <div><img src="img/productos/7.jpeg" alt="Yerba Mate Kurupí"><p>Yerba Mate Kurupí</p></div>
+          <div><img src="img/productos/8.jpeg" alt="Yerba Baldo"><p>Yerba Baldo</p></div>
+          <div><img src="img/productos/9.jpeg" alt="Yerba Canarias"><p>Yerba Canarias</p></div>
+        </div>
+      </div>
+
+      <!-- 🛍 Catálogo Demo Mateamo (Minimal Premium) -->
+      <section class="section catalogo">
+        <h2 class="titulo-categoria">🛍 Mateamo — Cultura y Tradición</h2>
+        <p class="catalogo-descripcion">Productos seleccionados para disfrutar la cultura del mate.</p>
+
+        <!-- Yerbas -->
+        <h3 class="subcat">🌿 Yerbas</h3>
+        <div class="catalogo-grid">
+          <div class="producto-card">
+            <img src="img/productos/6.jpeg" alt="Yerba Mathienzo">
+            <h4>Yerba Mathienzo</h4>
+            <p>Intensa, para quienes buscan sabor firme.</p>
+            <a class="btn-consulta" href="https://wa.me/543816474029?text=Hola! Quisiera consultar por Yerba Mathienzo">Consultar</a>
+          </div>
+          <div class="producto-card">
+            <img src="img/productos/7.jpeg" alt="Yerba Mate Kurupí">
+            <h4>Yerba Mate Kurupí</h4>
+            <p>Perfil herbal con carácter definido.</p>
+            <a class="btn-consulta" href="https://wa.me/543816474029?text=Hola! Quisiera consultar por Yerba Kurupí">Consultar</a>
+          </div>
+          <div class="producto-card">
+            <img src="img/productos/8.jpeg" alt="Yerba Baldo">
+            <h4>Yerba Baldo</h4>
+            <p>Suave y equilibrada, ideal para empezar.</p>
+            <a class="btn-consulta" href="https://wa.me/543816474029?text=Hola! Quisiera consultar por Yerba Baldo">Consultar</a>
+          </div>
+          <div class="producto-card">
+            <img src="img/productos/9.jpeg" alt="Yerba Canarias">
+            <h4>Yerba Canarias</h4>
+            <p>Clásico uruguayo, sabor intenso y duradero.</p>
+            <a class="btn-consulta" href="https://wa.me/543816474029?text=Hola! Quisiera consultar por Yerba Canarias">Consultar</a>
+          </div>
+        </div>
+
+        <!-- Mates -->
+        <h3 class="subcat">🧉 Mates</h3>
+        <div class="catalogo-grid">
+          <div class="producto-card">
+            <img src="img/productos/2.jpeg" alt="Mates tallados">
+            <h4>Mates tallados</h4>
+            <p>Detalles artesanales en cada pieza.</p>
+            <a class="btn-consulta" href="https://wa.me/543816474029?text=Hola! Quisiera consultar por Mates tallados">Consultar</a>
+          </div>
+          <div class="producto-card">
+            <img src="img/productos/4.jpeg" alt="Set completo para compartir">
+            <h4>Set matero completo</h4>
+            <p>Listo para disfrutar en ronda.</p>
+            <a class="btn-consulta" href="https://wa.me/543816474029?text=Hola! Quisiera consultar por Set matero completo">Consultar</a>
+          </div>
+        </div>
+
+        <!-- Bombillas -->
+        <h3 class="subcat">🥄 Bombillas</h3>
+        <div class="catalogo-grid">
+          <div class="producto-card">
+            <img src="img/productos/2.jpeg" alt="Bombillas">
+            <h4>Bombillas seleccionadas</h4>
+            <p>Acabados resistentes y cómodos.</p>
+            <a class="btn-consulta" href="https://wa.me/543816474029?text=Hola! Quisiera consultar por Bombillas">Consultar</a>
+          </div>
+        </div>
+
+        <!-- Termos -->
+        <h3 class="subcat">🔥 Termos</h3>
+        <div class="catalogo-grid">
+          <div class="producto-card">
+            <img src="img/productos/3.jpeg" alt="Termos y mates premium">
+            <h4>Termos y complementos</h4>
+            <p>Mantienen la temperatura por horas.</p>
+            <a class="btn-consulta" href="https://wa.me/543816474029?text=Hola! Quisiera consultar por Termos y complementos">Consultar</a>
+          </div>
+        </div>
+
+        <!-- Combos -->
+        <h3 class="subcat">🎁 Combos materos</h3>
+        <div class="catalogo-grid">
+          <div class="producto-card">
+            <img src="img/productos/4.jpeg" alt="Combo matero básico">
+            <h4>Combo matero básico</h4>
+            <p>Yerba + mate + bombilla, listo para regalar.</p>
+            <a class="btn-consulta" href="https://wa.me/543816474029?text=Hola! Quisiera consultar por Combo matero básico">Consultar</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="card">
+        <h2>📞 Contacto</h2>
+        <p>Podés comunicarte con nosotros por WhatsApp o seguirnos en Instagram para conocer novedades, productos y eventos.</p>
+        <div class="contact-links">
+          <a href="https://wa.me/543816474029" target="_blank"><img src="img/logo/whatsapp-logo.jpeg" alt="WhatsApp"> WhatsApp</a>
+          <a href="https://www.instagram.com/mateamo.sm" target="_blank"><img src="img/logo/instagram-logo.jpeg" alt="Instagram"> Instagram</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📍 Ubicación</h2>
+        <p>Nos encontrás en calle Sarmiento N° 209</p>
+      </div>
+    </div>
+
+    <!-- Inglés -->
+    <div class="lang-en" style="display: none;">
+      <div class="card">
+        <h2>🌱 Meaning of the name</h2>
+        <p>“Mateamo” combines the ritual of mate with the affection of sharing. Each round carries history and warmth.</p>
+      </div>
+
+      <div class="card">
+        <h2>🗻 Logo meaning</h2>
+        <p>The “M” evokes the hills and the connection to the land. It represents tradition and landscape.</p>
+      </div>
+
+      <div class="card">
+        <h2>🛍️ Products</h2>
+        <ul>
+          <li>Premium and imported yerba mate</li>
+          <li>Gourd, wood, and stainless steel mates</li>
+          <li>Bombillas (straws) and accessories</li>
+          <li>Thermoses and mate containers</li>
+          <li>Regional sweets and local wines</li>
+          <li>Hot water for your mate</li>
+        </ul>
+        <p>We also offer mate set rentals with yerba mate for tasting, guided tastings, personalized gifts, corporate gifts, and mate-bar service.</p>
+      </div>
+
+      <div class="card">
+        <h2>🎁 Loyalty</h2>
+        <p>If you're a frequent customer, you can request our <strong>loyalty card</strong> and access exclusive discounts and promotions.</p>
+        <a href="https://wa.me/543816474029" class="btn" target="_blank">Request card via WhatsApp</a>
+      </div>
+
+      <div class="card">
+        <h2>📖 How to prepare a good mate</h2>
+        <ol>
+          <li>Fill the mate ¾ full with yerba</li>
+          <li>Gently shake to aerate</li>
+          <li>Form a “little mountain” of yerba</li>
+          <li>Moisten the lower part with warm water</li>
+          <li>Place the bombilla in that area</li>
+          <li>Pour water at 70–80 °C</li>
+          <li>Do not move the bombilla or boil the water</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>🖼️ Product gallery</h2>
+        <div class="gallery">
+          <div><img src="img/productos/2.jpeg" alt="Carved mates"><p>Carved mates</p></div>
+          <div><img src="img/productos/3.jpeg" alt="Premium thermoses and mates"><p>Premium thermoses and mates</p></div>
+          <div><img src="img/productos/4.jpeg" alt="Complete sharing set"><p>Complete sharing set</p></div>
+          <div><img src="img/productos/5.jpeg" alt="Outdoor mate"><p>Outdoor mate</p></div>
+          <div><img src="img/productos/6.jpeg" alt="Mathienzo yerba"><p>Mathienzo yerba</p></div>
+          <div><img src="img/productos/7.jpeg" alt="Kurupí yerba"><p>Kurupí yerba</p></div>
+          <div><img src="img/productos/8.jpeg" alt="Baldo yerba"><p>Baldo yerba</p></div>
+          <div><img src="img/productos/9.jpeg" alt="Canarias yerba"><p>Canarias yerba</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📞 Contact</h2>
+        <p>You can reach us via WhatsApp or follow us on Instagram to stay updated on news, products, and events.</p>
+        <div class="contact-links">
+          <a href="https://wa.me/543816474029" target="_blank"><img src="img/logo/whatsapp-logo.jpeg" alt="WhatsApp"> WhatsApp</a>
+          <a href="https://www.instagram.com/mateamo.sm" target="_blank"><img src="img/logo/instagram-logo.jpeg" alt="Instagram"> Instagram</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📍 Location</h2>
+        <p>Find us at Sarmiento Street Nº 209</p>
+      </div>
+    </div>
+
+  </div> <!-- Cierre de .section -->
+
+  <footer>
+    &copy; 2025 Mateamo — Cultura, tradición y afecto en cada ronda
+  </footer>
+
+  <script>
+    function toggleLanguage() {
+      const esBlocks = document.querySelectorAll('.lang-es');
+      const enBlocks = document.querySelectorAll('.lang-en');
+      const isSpanishVisible = Array.from(esBlocks).some(el => el.style.display !== 'none');
+
+      esBlocks.forEach(el => el.style.display = isSpanishVisible ? 'none' : 'block');
+      enBlocks.forEach(el => el.style.display = isSpanishVisible ? 'block' : 'none');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.lang-es').forEach(el => el.style.display = 'block');
+      document.querySelectorAll('.lang-en').forEach(el => el.style.display = 'none');
+    });
+  </script>
+
+</body>
+</html>
+
+
